@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b10" />
+  <title>سامانه آزمون دانشجویی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">آ</span><span>سامانه آزمون</span></a><span class="top-note">پژوهش دانشجویی</span></header>
+  <main class="shell">
+    <section id="welcome" class="hero panel">
+      <div class="eyebrow"><span class="pulse"></span> سامانه ارزیابی آنلاین</div>
+      <h1>به فضای <span class="gradient-text">آزمون‌های دانشجویی</span> خوش آمدید.</h1>
+      <p class="muted lead">اطلاعات اولیه را تکمیل کنید و سپس به دو پرسشنامه پاسخ دهید. شناسه شما به‌صورت تصادفی ساخته می‌شود و نام و نام خانوادگی دریافت نمی‌شود.</p>
+      <div class="feature-row"><div class="feature"><b>۲</b><span>پرسشنامه</span></div><div class="feature"><b>۶۴</b><span>سؤال</span></div><div class="feature"><b>ناشناس</b><span>شناسه شرکت‌کننده</span></div></div>
+      <button class="primary" id="startBtn">شروع و تکمیل اطلاعات <span>←</span></button>
+      <p class="tiny muted">شرکت در این پژوهش باید با رضایت آگاهانه و مطابق ضوابط پژوهشی انجام شود.</p>
+    </section>
+
+    <section id="profileSection" class="panel hidden">
+      <div class="section-head"><div><div class="eyebrow">مرحله ۰۱ / اطلاعات اولیه</div><h2>مشخصات شرکت‌کننده</h2></div><span class="step-count">۰۱ از ۰۳</span></div>
+      <form id="profileForm" class="form-grid">
+        <label>سن <input name="age" type="number" min="16" max="100" required placeholder="مثلاً ۲۲"></label>
+        <label>جنسیت<select name="gender" required><option value="">انتخاب کنید</option><option>زن</option><option>مرد</option><option>ترجیح می‌دهم نگویم</option></select></label>
+        <label>وضعیت تأهل<select name="marital_status" required><option value="">انتخاب کنید</option><option>مجرد</option><option>متأهل</option><option>سایر</option><option>ترجیح می‌دهم نگویم</option></select></label>
+        <label>معدل ترم اخیر <input name="semester_gpa" type="number" min="0" max="20" step="0.01" required placeholder="از ۲۰"></label>
+        <label>رشته تحصیلی <input name="major" required maxlength="120" placeholder="مثلاً روان‌شناسی"></label>
+        <label>آیا تاکنون به روان‌شناس مراجعه کرده‌اید؟<select name="psychologist_visit" required><option value="">انتخاب کنید</option><option value="yes">بله</option><option value="no">خیر</option><option value="prefer_not">ترجیح می‌دهم نگویم</option></select></label>
+        <label class="full">ترم تحصیلی <input name="semester" required maxlength="40" placeholder="مثلاً ترم ۵"></label>
+        <div class="consent full"><label class="checkline"><input type="checkbox" name="consent" required><span>با آگاهی از هدف پژوهش، نحوه نگهداری پاسخ‌ها و ناشناس بودن شناسه، با شرکت در این مطالعه موافقم.</span></label><p class="tiny muted">اطلاعات روان‌شناختی و پاسخ‌ها محرمانه‌اند و فقط برای هدف پژوهش تعریف‌شده استفاده می‌شوند.</p></div>
+        <div class="full actions"><button class="primary" type="submit">ادامه به پرسشنامه‌ها <span>←</span></button></div>
+      </form>
+    </section>
+
+    <section id="quizSection" class="panel hidden">
+      <div class="section-head"><div><div class="eyebrow" id="quizEyebrow">مرحله ۰۲ / پرسشنامه</div><h2 id="quizTitle"></h2></div><span class="step-count" id="quizCount"></span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p class="muted" id="quizIntro"></p>
+      <form id="quizForm"><div id="questionList"></div><div class="actions spread"><button type="button" class="secondary" id="backBtn">بازگشت</button><button type="submit" class="primary" id="nextBtn">ثبت و ادامه <span>←</span></button></div></form>
+    </section>
+
+    <section id="doneSection" class="panel hidden">
+      <div class="success-icon">✓</div><div class="eyebrow">پاسخ‌ها ثبت شدند</div><h2>ممنون از مشارکت شما.</h2>
+      <p class="muted">شناسه ناشناس شما را در جای امنی نگه دارید. برای مشاهده دوباره نتیجه، در همین مرورگر وارد شوید.</p>
+      <div class="id-card"><span class="tiny muted">شناسه ناشناس شرکت‌کننده</span><strong id="anonCode"></strong><button class="secondary small" id="copyCode">کپی شناسه</button></div>
+      <div id="studentResult" class="result-box"></div>
+      <button class="secondary" id="showMyAnswers">مشاهده پاسخ‌های ثبت‌شده</button>
+      <div id="myAnswers" class="answers-review hidden"></div>
+    </section>
+
+    <section id="adminSection" class="panel hidden">
+      <div class="section-head"><div><div class="eyebrow">مدیریت سامانه</div><h2>داشبورد مدیر</h2></div><button class="secondary small" id="logoutAdmin">خروج</button></div>
+      <div id="adminLogin"><p class="muted">ورود مدیر با حساب تأییدشده Supabase</p><form id="adminLoginForm" class="form-grid"><label>ایمیل<input type="email" name="email" required></label><label>رمز عبور<input type="password" name="password" required></label><div class="full"><button class="primary" type="submit">ورود به پنل</button></div></form></div>
+      <div id="adminContent" class="hidden"><div class="stats-grid" id="adminStats"></div><div class="table-wrap"><table><thead><tr><th>شناسه ناشناس</th><th>رشته</th><th>سن</th><th>معدل</th><th>تاریخ ثبت</th><th>جزئیات</th></tr></thead><tbody id="submissionRows"></tbody></table></div><div id="submissionDetail"></div><button class="secondary" id="exportCsv">خروجی CSV</button></div>
+    </section>
+    <footer><span>سامانه آزمون دانشجویی</span><button class="text-button" id="adminLink">ورود مدیر</button></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
