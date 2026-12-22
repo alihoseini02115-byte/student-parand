@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -31,6 +32,12 @@
         <label>وضعیت تأهل<select name="marital_status" required><option value="">انتخاب کنید</option><option>مجرد</option><option>متأهل</option><option>سایر</option><option>ترجیح می‌دهم نگویم</option></select></label>
         <label>معدل ترم اخیر <input name="semester_gpa" type="number" min="0" max="20" step="0.01" required placeholder="از ۲۰"></label>
         <label>رشته تحصیلی <input name="major" required maxlength="120" placeholder="مثلاً روان‌شناسی"></label>
+
+        <!-- فیلد جدید قومیت -->
+        <label>قومیت
+          <input name="ethnicity" type="text" maxlength="100" placeholder="قومیت خود را وارد کنید">
+        </label>
+
         <label>آیا تاکنون به روان‌شناس مراجعه کرده‌اید؟<select name="psychologist_visit" required><option value="">انتخاب کنید</option><option value="yes">بله</option><option value="no">خیر</option><option value="prefer_not">ترجیح می‌دهم نگویم</option></select></label>
         <label class="full">ترم تحصیلی <input name="semester" required maxlength="40" placeholder="مثلاً ترم ۵"></label>
         <div class="consent full"><label class="checkline"><input type="checkbox" name="consent" required><span>با آگاهی از هدف پژوهش، نحوه نگهداری پاسخ‌ها و ناشناس بودن شناسه، با شرکت در این مطالعه موافقم.</span></label><p class="tiny muted">اطلاعات روان‌شناختی و پاسخ‌ها محرمانه‌اند و فقط برای هدف پژوهش تعریف‌شده استفاده می‌شوند.</p></div>
@@ -56,7 +63,7 @@
 
     <section id="adminSection" class="panel hidden">
       <div class="section-head"><div><div class="eyebrow">مدیریت سامانه</div><h2>داشبورد مدیر</h2></div><button class="secondary small" id="logoutAdmin">خروج</button></div>
-      <div id="adminLogin"><p class="muted">ورود مدیر با حساب تأییدشده Supabase</p><form id="adminLoginForm" class="form-grid"><label>ایمیل<input type="email" name="email" required></label><label>رمز عبور<input type="password" name="password" required></label><div class="full"><button class="primary" type="submit">ورود به پنل</button></div></form></div>
+      <div id="adminLogin"><p class="muted">برای ورود به پنل مدیر، کد دسترسی را وارد کنید</p><form id="adminLoginForm" class="form-grid"><label>کد دسترسی<input type="password" name="code" inputmode="numeric" autocomplete="off" required></label><div class="full"><button class="primary" type="submit">ورود به پنل</button></div></form></div>
       <div id="adminContent" class="hidden"><div class="stats-grid" id="adminStats"></div><div class="table-wrap"><table><thead><tr><th>شناسه ناشناس</th><th>رشته</th><th>سن</th><th>معدل</th><th>تاریخ ثبت</th><th>جزئیات</th></tr></thead><tbody id="submissionRows"></tbody></table></div><div id="submissionDetail"></div><button class="secondary" id="exportCsv">خروجی CSV</button></div>
     </section>
     <footer><span>سامانه آزمون دانشجویی</span><button class="text-button" id="adminLink">ورود مدیر</button></footer>
