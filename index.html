@@ -33,13 +33,21 @@
         <label>معدل ترم اخیر <input name="semester_gpa" type="number" min="0" max="20" step="0.01" required placeholder="از ۲۰"></label>
         <label>رشته تحصیلی <input name="major" required maxlength="120" placeholder="مثلاً روان‌شناسی"></label>
 
-        <!-- فیلد جدید قومیت -->
         <label>قومیت
           <input name="ethnicity" type="text" maxlength="100" placeholder="قومیت خود را وارد کنید">
         </label>
 
+        <label>مقطع تحصیلی
+          <select name="education_level" required>
+            <option value="">انتخاب کنید</option>
+            <option value="کارشناسی">کارشناسی</option>
+            <option value="کارشناسی ارشد">کارشناسی ارشد</option>
+            <option value="سایر">سایر</option>
+          </select>
+        </label>
+
         <label>آیا تاکنون به روان‌شناس مراجعه کرده‌اید؟<select name="psychologist_visit" required><option value="">انتخاب کنید</option><option value="yes">بله</option><option value="no">خیر</option><option value="prefer_not">ترجیح می‌دهم نگویم</option></select></label>
-        <label class="full">ترم تحصیلی <input name="semester" required maxlength="40" placeholder="مثلاً ترم ۵"></label>
+
         <div class="consent full"><label class="checkline"><input type="checkbox" name="consent" required><span>با آگاهی از هدف پژوهش، نحوه نگهداری پاسخ‌ها و ناشناس بودن شناسه، با شرکت در این مطالعه موافقم.</span></label><p class="tiny muted">اطلاعات روان‌شناختی و پاسخ‌ها محرمانه‌اند و فقط برای هدف پژوهش تعریف‌شده استفاده می‌شوند.</p></div>
         <div class="full actions"><button class="primary" type="submit">ادامه به پرسشنامه‌ها <span>←</span></button></div>
       </form>
